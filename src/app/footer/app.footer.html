@@ -1,0 +1,19 @@
+<button (click)="clickMe()"  
+
+ [class]=  "isClicked ? 'btn btn-primary block bg-blue-500 p-2 rounded-lg text-white' : 'btn btn-primary block bg-blue-500 p-2 rounded-lg text-black-700 hover:bg-blue-700 hover:text-white'">
+
+Click me</button>
+<input type="text" [(ngModel)] = "username" placeholder="jhhgb">
+<h1>hello, {{username}}</h1>
+
+@if(isClicked) {
+@for (item of data; track item) {
+
+    <div  class="px-4 py-4 border rounded flex items-center flex-col mb-2 bg-gray-400 m-2">
+        <img class="w-32 h-32 object-cover mb-2" [src]="item.image" [alt]="item.title">
+        <h2 class="text-lg font-bold mb-2">{{ item.title }}</h2>
+        i
+      
+    </div>
+}
+}
