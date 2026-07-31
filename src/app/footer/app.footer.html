@@ -1,4 +1,5 @@
-<button (click)="clickMe()"  
+<button (click)="clickMe()"
+
 
  [class]=  "isClicked ? 'btn btn-primary block bg-blue-500 p-2 rounded-lg text-white' : 'btn btn-primary block bg-blue-500 p-2 rounded-lg text-black-700 hover:bg-blue-700 hover:text-white'">
 
@@ -13,7 +14,7 @@ Click me</button>
         <img class="w-32 h-32 object-cover mb-2" [src]="item.image" [alt]="item.title">
         <h2 class="text-lg font-bold mb-2">{{ item.title }}</h2>
         i
-      
+
     </div>
 }
 }

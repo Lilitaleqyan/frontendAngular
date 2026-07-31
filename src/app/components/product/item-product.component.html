@@ -1,0 +1,19 @@
+<div class="px-2 py-2 border rounded flex items-center flex-col mb-2 w-150">
+  <img class="w-32 h-32 object-cover mb-2" [src]="item.image" [alt]="item.title" />
+  <h2 class="text-lg font-bold mb-2">{{ item.title }}</h2>
+</div>
+
+<button
+  (click)="details = !details"
+  class="bg-blue-500 text-white px-4 py-2 rounded mb-2"
+  [ngClass]="{ 'bg-blue-700': details }"
+>
+  {{ details ? 'Hide' : 'Show' }} Details
+</button>
+@if (details) {
+<div >
+  <p class="text-green-500 mb-2">{{ item.description }}</p>
+  <p>Price: {{ item.price }}</p>
+</div>
+}
+<button class="bg-blue-500 text-white px-4 py-2 rounded mb-2 m-4">change</button>

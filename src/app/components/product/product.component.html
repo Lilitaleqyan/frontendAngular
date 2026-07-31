@@ -1,19 +1,41 @@
-<div class="px-2 py-2 border rounded flex items-center flex-col mb-2 w-150">
-    <img class="w-32 h-32 object-cover mb-2" [src]="item.image" [alt]="item.title">
-    <h2 class="text-lg font-bold mb-2">{{ item.title }}</h2>
-  
+<!--<div class="px-2 py-2 border rounded flex items-center flex-col mb-2 w-150">-->
+<!--  <img class="w-32 h-32 object-cover mb-2" [src]="item.image" [alt]="item.title" />-->
+<!--  <h2 class="text-lg font-bold mb-2">{{ item.title }}</h2>-->
+<!--</div>-->
+
+<!--<button-->
+<!--  (click)="details = !details"-->
+<!--  class="bg-blue-500 text-white px-4 py-2 rounded mb-2"-->
+<!--  [ngClass]="{ 'bg-blue-700': details }"-->
+<!--&gt;-->
+<!--  {{ details ? 'Hide' : 'Show' }} Details-->
+<!--</button>-->
+
+<!--<div *ngIf="details">-->
+<!--  <p class="text-green-500 mb-2">{{ item.description }}</p>-->
+<!--  <p>Price: {{ item.price }}</p>-->
+<!--</div>-->
+
+<!--<button class="bg-blue-500 text-white px-4 py-2 rounded mb-2 m-4">change</button>-->
+
+@for (product of products(); track product) {
+  <item-product [item]="product"></item-product>
+}
+<div class="flex p-2">
+  <input
+    class="border p-2 w-50 h-10 rounded-lg"
+    type="text"
+    [(ngModel)]="newProductData.title"
+    placeholder="title"
+  />
+  <textarea class="border p-2 rounded-lg ml-2" [(ngModel)]="newProductData.description"></textarea>
+  <input
+    class="border p-2 rounded-lg ml-2 h-6 w-15"
+    type="number"
+    [(ngModel)]="newProductData.price"
+    placeholder="price"
+  />
+  <button class="border rounded-lg ml-2 p-2 h-10 w-20 bg-blue-600" (click)="addProduct()">
+    add
+  </button>
 </div>
-
-
-<button (click)= "details = !details" class="bg-blue-500 text-white px-4 py-2 rounded mb-2" [ngClass] = "{'bg-blue-700': details}">
-    
-    {{ details ? 'Hide' : 'Show' }} Details</button>
-
-
-<div *ngIf="details">
-    <p class="text-green-500 mb-2">{{ item.description }}</p>
-    <p>Price: {{ item.price }}</p>
-</div>
-
-    <button  class = "bg-blue-500 text-white px-4 py-2 rounded mb-2 m-4" >change</button>
-

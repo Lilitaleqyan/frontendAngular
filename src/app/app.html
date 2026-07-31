@@ -1,16 +1,5 @@
-
 <app-header></app-header>
-@for (product of products(); track product) {
-    <app-product [item]="product" > </app-product>
-}
-<div class="flex p-2">
-    <input class="border p-2 w-50 h-10 rounded-lg" type="text" [(ngModel)]="newProductData.title" placeholder="title">
-    <textarea class="border p-2 rounded-lg ml-2 " [(ngModel)]="newProductData.description"></textarea>
-    <input class="border p-2 rounded-lg ml-2 h-6 w-15 " type="number" [(ngModel)] = "newProductData.price" placeholder="price">
-    <button class="border p-2 rounded-lg ml-2 p-2 h-10 w-20 bg-blue-600" (click) = "addProduct()">add</button>
-</div>
 
-<app-footer (clicked)="handleClick($event)" 
+<app-product> </app-product>
 
-
-></app-footer>
+<app-footer (clicked)="handleClick($event)"></app-footer>
