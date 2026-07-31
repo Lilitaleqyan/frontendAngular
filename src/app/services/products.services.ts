@@ -1,9 +1,8 @@
-import { OnInit, Service, inject, PLATFORM_ID } from '@angular/core';
+import { Service, inject, PLATFORM_ID } from '@angular/core';
 import { HttpClient, HttpParams } from "@angular/common/http";
-import { catchError, Observable, of, skip, tap } from 'rxjs';
+import { Observable, of, tap } from 'rxjs';
 import { Data } from "../data/product";
-import { METHODS } from "http";
-import { error } from "console";
+
 import { isPlatformBrowser, JsonPipe } from '@angular/common';
 
 @Service()
@@ -19,11 +18,10 @@ export class ProductsService  {
       const isSaved = localStorage.getItem('products');
       if (isSaved) {
         console.log('isSaved', isSaved);
-        console.log("----------------------------------------------------------------------------")
+        console.log('----------------------------------------------------------------------------');
         console.log(JSON.parse(isSaved));
-        return of(JSON.parse(isSaved))
+        return of(JSON.parse(isSaved));
       }
-
     }
       return this.request
         .get<Data[]>('https://fakestoreapi.com/products', {
